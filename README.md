@@ -1,32 +1,32 @@
 # 🎙️ Voice Assistant
 
-Голосовий асистент для Linux, який виконує команди голосом або текстом.
-Мова розпізнається **локально** через faster-whisper, тому запис нікуди не надсилається.
+**English** | [Українська](README.uk.md)
 
-## Можливості
+A voice and text assistant for Linux that runs commands in Ukrainian.
+Speech is recognized **locally** with faster-whisper, so your audio is never sent anywhere.
 
-- Голосові та текстові команди українською
-- Нечіткий пошук: прощає дрібні помилки розпізнавання
-- Віконце в кольорах поточної теми Caelestia
-- Термінальний режим без графіки
-- Власні команди через `commands.toml`
+## Features
 
-## Вимоги
+- Voice and text commands in Ukrainian
+- Fuzzy matching that forgives small recognition mistakes
+- A small window using the colors of your current Caelestia theme
+- Terminal mode without a GUI
+- Custom commands via `commands.toml`
 
-- Linux (перевірено на Arch Linux + Hyprland)
-- Python 3.11 або новіший
-- Caelestia (вікно бере з неї кольори)
-- Мікрофон
+## Requirements
 
-Системні пакети:
+- Linux (tested on Arch Linux + Hyprland)
+- Python 3.11 or newer
+- Caelestia (the window takes its colors from it)
+- A microphone
 
 ```bash
 sudo pacman -S tk portaudio grim slurp swappy
 ```
 
-Програми для команд за замовчуванням: `foot` та `brave`.
+Default commands use `foot` and `brave`.
 
-## Встановлення
+## Installation
 
 ```bash
 git clone https://github.com/mayhemGG1/voice_assistant.git
@@ -36,62 +36,60 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Для fish: `source venv/bin/activate.fish`.
+For fish: `source venv/bin/activate.fish`.
 
-Під час першого запуску завантажиться модель Whisper `small`, для цього потрібен інтернет.
+The Whisper `small` model is downloaded on first run, which requires an internet connection.
 
-## Запуск
+## Usage
 
 ```bash
-python gui.py    # віконний режим
-python main.py   # термінальний режим
+python gui.py    # window mode
+python main.py   # terminal mode
 ```
 
-У вікні напиши команду та натисни `Enter` або натисни кнопку «Сказати» (запис триває 5 секунд). `Esc` закриває вікно.
+In the window, type a command and press `Enter`, or click the microphone button (records for 5 seconds). `Esc` closes the window.
 
-У терміналі порожній `Enter` вмикає мікрофон, а `вихід` завершує програму.
+In the terminal, an empty `Enter` turns on the microphone and `вихід` quits.
 
-## Команди
+## Commands
 
-| Команда | Дія |
+| Command | Action |
 |---|---|
-| відкрий термінал | запускає `foot` |
-| відкрий браузер | запускає `brave` |
-| зроби скріншот | знімок області з редагуванням у swappy |
+| відкрий термінал (open terminal) | runs `foot` |
+| відкрий браузер (open browser) | runs `brave` |
+| зроби скріншот (take a screenshot) | captures a region and opens it in swappy |
 
-## Свої команди
-
-Додай рядок у `commands.toml`:
+To add your own command, put a line into `commands.toml`:
 
 ```toml
 [commands]
 "відкрий файли" = ["thunar"]
 ```
 
-Щоб нова фраза краще розпізнавалася, допиши її в `initial_prompt` у `listen.py`.
+For better recognition, also add the new phrase to `initial_prompt` in `listen.py`.
 
-## Бінд у Hyprland (Lua-конфіг)
+## Hyprland keybind (Lua config)
 
-Заміни `/шлях/до` на свій шлях:
+Replace `/path/to` with your own path:
 
 ```lua
-hl.bind("SUPER + A", hl.dsp.exec_cmd("/шлях/до/voice_assistant/venv/bin/python /шлях/до/voice_assistant/gui.py"))
+hl.bind("SUPER + A", hl.dsp.exec_cmd("/path/to/voice_assistant/venv/bin/python /path/to/voice_assistant/gui.py"))
 
 hl.window_rule({ match = { class = "Assistant" }, float = true, center = true, size = {400, 200} })
 ```
 
-## Структура проєкту
+## Project structure
 
-| Файл | Призначення |
+| File | Purpose |
 |---|---|
-| `main.py` | пошук і виконання команд, термінальний режим |
-| `listen.py` | запис із мікрофона та розпізнавання |
-| `gui.py` | віконний інтерфейс |
-| `commands.toml` | список команд |
+| `main.py` | finding and running commands, terminal mode |
+| `listen.py` | recording and speech recognition |
+| `gui.py` | window interface |
+| `commands.toml` | list of commands |
 
-## Плани
+## Roadmap
 
-- [ ] Визначення тиші замість фіксованих 5 секунд
-- [ ] Швидше відкриття вікна
-- [ ] Більше команд
-- [ ] Інтеграція ШІ
+- [ ] Silence detection instead of a fixed 5 seconds
+- [ ] Faster window startup
+- [ ] More commands
+- [ ] AI integration
